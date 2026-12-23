@@ -10,6 +10,20 @@
 
 可复用的字库文件与生成的字库源码放在 `fonts/`。
 
+| 文件 | 格式与子集 | 来源、许可与生成方式 |
+| --- | --- | --- |
+| [`fonts/pomo_font_cjk_14.c`](fonts/pomo_font_cjk_14.c) | LVGL C 位图字体，14 px，4 bpp，未压缩，可打印 ASCII 与番茄钟界面简体中文及标点（`pomo_glyphs.txt`） | `Noto Sans CJK SC Regular`（提取自 `/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc` 索引 `2`，`fonts-noto-cjk`），SIL Open Font License 1.1；使用 `lv_font_conv@1.5.3` 生成 |
+| [`fonts/pomo_font_cjk_18.c`](fonts/pomo_font_cjk_18.c) | LVGL C 位图字体，18 px，4 bpp，未压缩，字符集与 `pomo_font_cjk_14.c` 一致 | `Noto Sans CJK SC Bold`（提取自 `/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc` 索引 `2`，`fonts-noto-cjk`），SIL Open Font License 1.1；使用 `lv_font_conv@1.5.3` 生成 |
+| [`fonts/pomo_font_digits_48.c`](fonts/pomo_font_digits_48.c) | LVGL C 位图字体，48 px，4 bpp，未压缩，仅包含 `"0123456789:"` | `Noto Sans CJK SC Bold`（索引 `2`），SIL Open Font License 1.1；使用 `lv_font_conv@1.5.3` 生成 |
+
+修改 `main/` 中任何中文界面文案后，运行以下命令重新生成 [`fonts/pomo_glyphs.txt`](fonts/pomo_glyphs.txt) 与三个字体源文件：
+
+```bash
+python3 tools/gen_pomo_fonts.py
+```
+
+上述文件通过 `main/CMakeLists.txt` 中的 `target_sources()` 编译进只读 Flash。
+
 - 命名要能反映字族、字重、字级与格式。
 - 记录来源、许可、字符范围、转换命令与目标放置路径。
 - 添加字库前评估 Flash 与内部 RAM 影响；ESP32-C3 无 PSRAM。

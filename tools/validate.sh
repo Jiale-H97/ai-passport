@@ -154,6 +154,33 @@ run_static_checks() {
     PYTHONDONTWRITEBYTECODE=1 python3 tests/test_verify_firmware.py
     PYTHONDONTWRITEBYTECODE=1 python3 tests/test_archive_firmware.py
     PYTHONDONTWRITEBYTECODE=1 python3 tests/test_install_passport_skills.py
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain \
+        tests/test_pomo_model.c main/pomo_model.c main/pomo_quotes.c \
+        -o "${test_dir}/test_pomo_model"
+    "${test_dir}/test_pomo_model"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain \
+        tests/test_pomo_quotes.c main/pomo_quotes.c \
+        -o "${test_dir}/test_pomo_quotes"
+    "${test_dir}/test_pomo_quotes"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain \
+        tests/test_pomo_export.c main/pomo_export.c main/pomo_model.c main/pomo_quotes.c \
+        -o "${test_dir}/test_pomo_export"
+    "${test_dir}/test_pomo_export"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain \
+        tests/test_pomo_power.c main/pomo_power.c main/pomo_model.c main/pomo_quotes.c \
+        -o "${test_dir}/test_pomo_power"
+    "${test_dir}/test_pomo_power"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain \
+        tests/test_pomo_motion.c main/pomo_motion.c \
+        -o "${test_dir}/test_pomo_motion"
+    "${test_dir}/test_pomo_motion"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain -Icomponents/bsp/src \
+        tests/test_pomo_layout.c main/pomo_layout.c main/pomo_model.c main/pomo_quotes.c \
+        components/bsp/src/bsp_display_rounding.c \
+        -o "${test_dir}/test_pomo_layout"
+    "${test_dir}/test_pomo_layout"
+    PYTHONDONTWRITEBYTECODE=1 python3 tests/test_pomo_glyph_and_layout.py
+    PYTHONDONTWRITEBYTECODE=1 python3 tests/test_export_tool.py
     rm -rf "${test_dir}"
     echo "Host tests: PASS"
     if [[ "${demo_present}" != 1 ]]; then

@@ -12,6 +12,20 @@ Keep each asset in the matching subdirectory and document its destination, namin
 
 Store reusable font files and generated font sources in `fonts/`.
 
+| File | Format and subset | Source, license, and generation |
+| --- | --- | --- |
+| [`fonts/pomo_font_cjk_14.c`](fonts/pomo_font_cjk_14.c) | LVGL C bitmap font, 14 px, 4 bpp, uncompressed, printable ASCII + Pomodoro UI Simplified Chinese & punctuation (`pomo_glyphs.txt`) | `Noto Sans CJK SC Regular` (TTC face index `2` from `/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc`, package `fonts-noto-cjk`), SIL Open Font License 1.1; converted with `lv_font_conv@1.5.3` |
+| [`fonts/pomo_font_cjk_18.c`](fonts/pomo_font_cjk_18.c) | LVGL C bitmap font, 18 px, 4 bpp, uncompressed, same symbol inventory as `pomo_font_cjk_14.c` | `Noto Sans CJK SC Bold` (TTC face index `2` from `/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc`, package `fonts-noto-cjk`), SIL Open Font License 1.1; converted with `lv_font_conv@1.5.3` |
+| [`fonts/pomo_font_digits_48.c`](fonts/pomo_font_digits_48.c) | LVGL C bitmap font, 48 px, 4 bpp, uncompressed, `"0123456789:"` | `Noto Sans CJK SC Bold` (TTC face index `2`), SIL Open Font License 1.1; converted with `lv_font_conv@1.5.3` |
+
+Regenerate all three fonts and [`fonts/pomo_glyphs.txt`](fonts/pomo_glyphs.txt) after changing any UI text in `main/`:
+
+```bash
+python3 tools/gen_pomo_fonts.py
+```
+
+These files are compiled into read-only Flash by `target_sources()` in `main/CMakeLists.txt`.
+
 - Use descriptive names that include the family, weight, size, and format when relevant.
 - Document the source, license, character range, conversion command, and expected destination.
 - Check Flash and internal-RAM impact before adding a font; the ESP32-C3 has no PSRAM.
